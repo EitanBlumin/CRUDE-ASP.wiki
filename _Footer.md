@@ -1,1 +1,1 @@
-Copyright (c) Eitan Blumin 2018
+Copyright &copy; Eitan Blumin 2018
