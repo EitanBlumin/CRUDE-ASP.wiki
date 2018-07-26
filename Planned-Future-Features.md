@@ -1,6 +1,6 @@
 I'm not sure how soon I'll be able to get to implementing these features, but this is what I have planned:
 
-- [x] **Data Views with DataTables** - Fully functional datatables (sort, search, pagination), modals for editing/adding/deleting. Use Angular for async loading of data. Use ASP for dynamic fields presentation. Use toastr notifications for confirmation and error messages.
+- [x] **[Data Views with Angular-DataTables](https://github.com/EitanBlumin/CRUDE-ASP/wiki/Data-Views)** - Fully functional datatables (sort, search, pagination), modals for editing/adding/deleting. Use Angular for async loading of data. Use ASP for dynamic fields presentation. Use toastr notifications for confirmation and error messages.
 - [ ] **Configurable Recursive Navigation** - The navigation sidebar would be fully configurable, including hierarchical links. Each link would either point to one of the data views, or to a custom URL. If a link points to a dataview, it would automatically be visibly set as "active" when its dataview is opened. A navigation link could be activated by more than one dataview (in case there are dataviews that link to each other, and/or if there's a hierarchy between them).
 - [ ] **Data View Action Links** - Each dataview can have, in addition to its data displayed, also a set of customizable "action buttons". Each such an action button can either be one of the following:
   - Regular HTTP link
