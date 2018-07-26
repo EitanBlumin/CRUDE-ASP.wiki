@@ -1,0 +1,64 @@
+# What is a Data View?
+
+A Data View (or "dataview") is a web page that displays data from a database, generally in the form of a datatable.
+
+## Data View Properties
+
+When creating a dataview, you can set the following properties dynamically:
+
+* **Title** - will be displayed at the top of the page.
+* **Description** - a richly formatted free-text that will be displayed below the title.
+* **Main table name** - only one per dataview. Although, technically, you could also specify here a Database _View_ to link several tables.
+* **Primary Key** - _must be a single, numeric column_ from the main table. This is what will be used for identifying specific rows when editing and deleting.
+* **Order By** - you can set the column set used for the initial sorting of the datatable.
+* **Source Procedure** - optionally, you can use a stored procedure instead of a table to display data.
+* **Modification Procedure** - optionally, you can use a stored procedure for modifying rows, both adding and editing, instead of modifying the table directly.
+* **Deletion Procedure** - optionally, you can use a stored procedure for deleting rows, instead of deleting directly from the table.
+* **Properties** - You can enable or disable the following flags for a dataview:
+  * Allow Edit
+  * Allow Add
+  * Allow Delete
+  * Allow Clone (same as Add except you pre-fill all the fields with the data of an existing item)
+  * Enable Form (sorry, I forgot why I wanted to make this a separate setting but I swear I had good reason)
+  * Enable Items List (configures whether to actually display the datatable or not)
+  * Enable Search
+  * Enable RTE (if you have Rich-Text dataview fields, you must enable this in order to load the needed js libraries)
+  * Enable Charts
+
+## Data View Fields
+
+After setting the source for the data view (either a table, a view, or a stored procedure), it's time to setup the fields (i.e. columns) that you'd want to present.
+For each such field, you can set the following properties:
+
+* **Label** - the text that will be displayed to the user.
+* **Source** - the actual column name from the database.
+* **Sort Order** - used for specifying the order in which the fields will be displayed.
+* **Type** - the field type affects its presentation and acceptable values. Can be either one of the following:
+  * Text
+  * Text Area
+  * Rich Text
+  * Password
+  * E-Mail
+  * Phone
+  * Integer
+  * Decimal
+  * Boolean
+  * Dropdown Box (linked from a different table)
+  * Multi-Selection Box (linked from a different table)
+  * Date
+  * Date and Time
+  * Time
+  * Link URL
+  * Image Source
+* **Default Value** - default value when adding a new item.
+* **Max Length** - relevant to specific field types such as Text, Password, E-Mail and Phone.
+* **Width** - relevant to most field types.
+* **Height** - relevant to specific field types such as Text Area, Dropdown Box, Multi-Selection Box and Image Source.
+* **Link URI** - when displayed in a datatable, the field could optionally serve as a hyperlink. Optionally, the hyperlink could also use Angular placeholders that inject values of other fields.
+* **Link Style** - either a regular hyperlink, or a bootstrap-styled button.
+* **Properties** - You can enable or disable the following flags for a dataview field:
+  * Show in Form
+  * Required
+  * Read Only
+  * Show in Items List
+  * Allow Search
