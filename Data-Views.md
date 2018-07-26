@@ -2,6 +2,20 @@
 
 A Data View (or "dataview") is a web page that displays data from a database, generally in the form of a datatable.
 
+## Data View Key Features
+
+* Feature-rich datatables: using datatables-net, angular-datatables, bootstrap.
+  * Responsive table
+  * Sortable columns
+  * Quick search
+  * Pagination
+* Editing, Adding, Cloning and Deleting rows is implemented using Bootstrap Modal dialogs.
+* Data is loaded asynchronously using AngularJS.
+
+![Data View Example](https://raw.githubusercontent.com/EitanBlumin/CRUDE-ASP/master/documentation/images/dataview_basic.png)
+
+![Data View Editing Example](https://raw.githubusercontent.com/EitanBlumin/CRUDE-ASP/master/documentation/images/dataview_editing.png)
+
 ## Data View Properties
 
 When creating a dataview, you can set the following properties dynamically:
