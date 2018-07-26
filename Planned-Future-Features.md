@@ -6,6 +6,10 @@ I'm not sure how soon I'll be able to get to implementing these features, but th
 
 Fully functional datatables (sort, search, pagination), modals for editing/adding/deleting. Use Angular for async loading of data. Use ASP for dynamic fields presentation. Use toastr notifications for confirmation and error messages.
 
+![Toastr notification messages](https://github.com/EitanBlumin/CRUDE-ASP/raw/master/documentation/images/dataview_basic_toastr.png)
+
+![Modal dialog for editing](https://github.com/EitanBlumin/CRUDE-ASP/raw/master/documentation/images/dataview_editing.png)
+
 ## 2. Configurable Recursive Navigation
 - [ ] Not Yet Implemented
 
