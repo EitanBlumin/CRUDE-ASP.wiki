@@ -45,6 +45,7 @@ The following "global" settings should be easily configurable:
 * Toggle Anonymous Registration
 * Toggle User Profiles
 * Database Connection String
+* Toastr Notifications Style Options
 * More (TBD)
 
 These settings should be database-independent. Perhaps in a json file or something like that.
