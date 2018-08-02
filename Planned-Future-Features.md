@@ -10,6 +10,12 @@ Fully functional datatables (sort, search, pagination), modals for editing/addin
 
 ![Modal dialog for editing](https://github.com/EitanBlumin/CRUDE-ASP/raw/master/documentation/images/dataview_editing.png)
 
+### More crazy dataview ideas:
+
+- [ ] Print Table button
+- [ ] Export to CSV button
+- [ ] Send by Email button
+
 ## 2. Configurable Recursive Navigation
 - [x] Implemented
 
@@ -23,22 +29,14 @@ Each dataview can have, in addition to its data displayed, also a set of customi
   - Custom database T-SQL command
   - Parameterized database T-SQL command (will use a modal dialog to set parameter values before execution, and/or use pre-configured default values)
 
+Action links could be placed either at the top of the page, and even be formatted as a hierarchical menu, or as contextual buttons per each row in the datatable (right next to the Edit/Clone/Delete buttons).
+
 ## 4. Data Charts
 - [ ] Not Yet Implemented
 
 Using the free javascript chart libraries (chart.js, morris.js, Flot, inline charts), I want to make it possible to present configurable chart data, instead of or in addition to the regular datatables. This is NOT going to be easy to implement, I fear the day when I'll reach this... But it's such a cool idea I just won't forgive myself for not doing it.
 
-## 5. Dynamic Security
-- [ ] Not Yet Implemented
-
-Obviously not any visitor should have the ability to change your dataviews, so some sort of security framework would need to be implemented. Logging in, registration, usernames, passwords, profiles, browser cookies, the whole shebang. Initially, we'll only need to determine whether the visitor is an "admin" or not, which would determine whether they can edit dataviews. After that, it would probably be a good idea to implement custom "roles" where you can set which roles can access which dataviews, and which operations they can perform on them. Ideally, it would be best to also be able to use SSO services such as Office 365, Google, Facebook, Twitter, etc. But that would be much harder to implement due to the SSL requirements.
-
-## 6. Scheduled Subscriptions
-- [ ] Not Yet Implemented
-
-Okay this is _really_ crazy, but could also be very cool and useful for some scenarios. What if we could manage SQL Server job schedules, which would automatically send the contents of a dataview to a list of recipients? What if users could choose to subscribe themselves to a dataview in order to receive updates via E-mail?
-
-## 7. Site-Wide Settings
+## 5. Site-Wide Settings
 - [ ] Not Yet Implemented
 
 The following "global" settings should be easily configurable:
@@ -53,5 +51,18 @@ The following "global" settings should be easily configurable:
 * More (TBD)
 
 These settings should be database-independent. Perhaps in a json file or something like that.
+
+## 6. Dynamic Security
+- [ ] Not Yet Implemented
+
+Obviously not any visitor should have the ability to change your dataviews, so some sort of security framework would need to be implemented. Logging in, registration, usernames, passwords, profiles, browser cookies, the whole shebang. Initially, we'll only need to determine whether the visitor is an "admin" or a "moderator" or a "visitor", which would determine whether they can configure and create dataviews, or just edit their configured content, or just view the data, respectively. After that, it would probably be a good idea to implement custom "roles" where you can set which roles can access which dataviews, and which operations they can perform on them.
+Ideally, it would be best to also be able to use SSO services such as Office 365, Google, Facebook, Twitter, etc. But that would be much harder to implement due to the SSL requirements. But it could also be a great learning experience.
+
+## 7. Scheduled Subscriptions
+- [ ] Not Yet Implemented
+
+Okay this is _really_ crazy, but could also be very cool and useful for some scenarios. What if we could manage SQL Server job schedules, which would automatically send the contents of a dataview to a list of recipients? What if users could choose to subscribe themselves to a dataview in order to receive updates via E-mail?
+
+## More?
 
 The AdminLTE 2.4.5 web template has a lot of very cool features. It'll be interesting to see how many of them I can implement dynamically, and how well it would eventually work.
