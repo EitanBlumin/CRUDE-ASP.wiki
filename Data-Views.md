@@ -9,8 +9,10 @@ A Data View (or "dataview") is a web page that displays data from a database, ge
   * Sortable columns
   * Quick search
   * Pagination
+  * Fully customizable
 * Editing, Adding, Cloning and Deleting rows is implemented using Bootstrap Modal dialogs.
-* Data is loaded asynchronously using AngularJS.
+* Data in the table is loaded asynchronously using AngularJS.
+* Data in the table can use AngularJS placeholders to dynamically inject values from other columns.
 * Notification messages are implemented using toastr notifications (an adorable pop-over)
 
 ![Data View Example](https://raw.githubusercontent.com/EitanBlumin/CRUDE-ASP/master/documentation/images/dataview_basic_toastr.png)
@@ -39,6 +41,17 @@ When creating a dataview, you can set the following properties dynamically:
   * Enable Search
   * Enable RTE (if you have Rich-Text dataview fields, you must enable this in order to load the needed js libraries)
   * Enable Charts
+* **DataTable Row Button Style** - Choose how the Edit / Add / Delete / Clone buttons would look like visually.
+* **DataTable Default Page Size** - Choose the default number of rows per page.
+* **DataTable Paging Style** - Choose the paging navigation style (First, Last, Next, Prev, Page numbers, etc.)
+* **DataTable Options** - You can enable or disable the following flags for the datatable:
+  * Show Info (show pagination and item count info text)
+  * Column Footers (show column headers at the table footer as well)
+  * Enable Quick-Search (allow quick free-text filtering of the table)
+  * Sortable Columns (visitors can choose which column to sort by)
+  * Pagination (split rows based on page size)
+  * Page Size Selection (visitors can choose how many rows per page)
+  * Client-Side State Save (saves a cookie in the visitor's browser, saving their paging, sorting and filter changes on the datatable, which would be automatically restored upon next visit)
 
 ## Data View Fields
 
@@ -69,7 +82,7 @@ For each such field, you can set the following properties:
 * **Max Length** - relevant to specific field types such as Text, Password, E-Mail and Phone.
 * **Width** - relevant to most field types.
 * **Height** - relevant to specific field types such as Text Area, Dropdown Box, Multi-Selection Box and Image Source.
-* **Link URI** - when displayed in a datatable, the field could optionally serve as a hyperlink. Optionally, the hyperlink could also use Angular placeholders that inject values of other fields.
+* **Link URI** - when displayed in a datatable, the field could optionally serve as a hyperlink. Optionally, the hyperlink could also use AngularJS placeholders that inject values from other fields (for example: "somelink.asp?ID={{ row['SomeIDColumn'] }}").
 * **Link Style** - either a regular hyperlink, or a bootstrap-styled button.
 * **Properties** - You can enable or disable the following flags for a dataview field:
   * Show in Form
