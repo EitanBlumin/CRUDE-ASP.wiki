@@ -4,7 +4,7 @@ I'm not sure how soon I'll be able to get to implementing these features, but th
 ## 1. [Data Views with Angular-DataTables](https://github.com/EitanBlumin/CRUDE-ASP/wiki/Data-Views)
 - [x] Implemented
 
-Fully functional datatables (sort, search, pagination), modals for editing/adding/deleting. Use Angular for async loading of data. Use ASP for dynamic fields presentation. Use toastr notifications for confirmation and error messages.
+Fully functional datatables (sort, search, pagination), modals for editing/adding/deleting. Use AngularJS for async loading of data. Use ASP for dynamic fields presentation. Use toastr notifications for confirmation and error messages.
 
 ![Toastr notification messages](https://github.com/EitanBlumin/CRUDE-ASP/raw/master/documentation/images/dataview_basic_toastr.png)
 
@@ -34,7 +34,9 @@ Action links could be placed either at the top of the page, and even be formatte
 ## 4. Data Charts
 - [ ] Not Yet Implemented
 
-Using the free javascript chart libraries (chart.js, morris.js, Flot, inline charts), I want to make it possible to present configurable chart data, instead of or in addition to the regular datatables. This is NOT going to be easy to implement, I fear the day when I'll reach this... But it's such a cool idea I just won't forgive myself for not doing it.
+Using the free javascript chart libraries (chart.js, morris.js, Flot, inline charts), I want to make it possible to present configurable chart data, instead of or in addition to the regular datatables.
+This is NOT going to be easy to implement, I fear the day when I'll reach this...
+But it's such a cool idea I just won't forgive myself for not doing it.
 
 ## 5. Site-Wide Settings
 - [ ] Not Yet Implemented
@@ -65,4 +67,4 @@ Okay this is _really_ crazy, but could also be very cool and useful for some sce
 
 ## More?
 
-The AdminLTE 2.4.5 web template has a lot of very cool features. It'll be interesting to see how many of them I can implement dynamically, and how well it would eventually work.
+The AdminLTE 2.4.5 web template has a lot of very cool features. It'll be interesting to see how many of them I can implement dynamically, and how well it would eventually work. Also, AdminLTE version 3 is currently being developed, so it would be interesting to see what other awesome features that could expose.
