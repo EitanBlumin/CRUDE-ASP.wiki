@@ -11,7 +11,7 @@ Fully functional datatables (sort, search, pagination), modals for editing/addin
 ![Modal dialog for editing](https://github.com/EitanBlumin/CRUDE-ASP/raw/master/documentation/images/dataview_editing.png)
 
 ## 2. Configurable Recursive Navigation
-- [ ] Not Yet Implemented
+- [x] Implemented
 
 The navigation sidebar would be fully configurable, including hierarchical links. Each link would either point to one of the data views, or to a custom URL. If a link points to a dataview, it would automatically be visibly set as "active" when its dataview is opened. A navigation link could be activated by more than one dataview (in case there are dataviews that link to each other, and/or if there's a hierarchy between them).
 
