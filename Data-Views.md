@@ -15,9 +15,9 @@ A Data View (or "dataview") is a web page that displays data from a database, ge
 * Data in the table can use AngularJS placeholders to dynamically inject values from other columns.
 * Notification messages are implemented using toastr notifications (an adorable pop-over)
 
-![Data View Example](https://raw.githubusercontent.com/EitanBlumin/CRUDE-ASP/master/documentation/images/dataview_basic_toastr.png)
+![Data View Example](https://raw.githubusercontent.com/EitanBlumin/CRUDE-ASP/master/docs/images/dataview_basic_toastr.png)
 
-![Data View Editing Example](https://raw.githubusercontent.com/EitanBlumin/CRUDE-ASP/master/documentation/images/dataview_editing.png)
+![Data View Editing Example](https://raw.githubusercontent.com/EitanBlumin/CRUDE-ASP/master/docs/images/dataview_editing.png)
 
 ## Data View Properties
 
