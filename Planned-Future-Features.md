@@ -15,19 +15,21 @@ Fully functional datatables (sort, search, pagination), modals for editing/addin
 - [ ] Print Table button
 - [ ] Export to CSV button
 - [ ] Send by Email button
+- [ ] Import from CSV button
 
 ## 2. Configurable Recursive Navigation
 - [x] Implemented
 
-The navigation sidebar would be fully configurable, including hierarchical links. Each link would either point to one of the data views, or to a custom URL. If a link points to a dataview, it would automatically be visibly set as "active" when its dataview is opened. A navigation link could be activated by more than one dataview (in case there are dataviews that link to each other, and/or if there's a hierarchy between them).
+The navigation sidebar would be fully configurable, including hierarchical links. Each link would either point to one of the data views, or to a custom URL. If a link points to a dataview, it would automatically be visibly set as "active" when its dataview is opened. If a link points to a different page, then it would automatically be set as "active" when that page is viewed. A navigation link could be activated by more than one dataview (in case there are dataviews that link to each other, and/or if there's a hierarchy between them).
 
 ## 3. Data View Action Links
 - [ ] Not Yet Implemented
 
 Each dataview can have, in addition to its data displayed, also a set of customizable "action buttons". Each such an action button can either be one of the following:
   - Regular HTTP link
+  - AngularJS (ng-click) event/function
   - Custom database T-SQL command
-  - Parameterized database T-SQL command (will use a modal dialog to set parameter values before execution, and/or use pre-configured default values)
+  - Parameterized database T-SQL command (will use a modal dialog to set parameter values before execution, and/or use pre-configured "default" values)
 
 Action links could be placed either at the top of the page, and even be formatted as a hierarchical menu, or as contextual buttons per each row in the datatable (right next to the Edit/Clone/Delete buttons).
 
@@ -45,20 +47,22 @@ The following "global" settings should be easily configurable:
 * Site Name (to be used as browser tab title)
 * Site Public URL (for use in e-mails and such)
 * Color theme (use the themes provided by AdminLTE)
+* Layout type (based on AdminLTE layouts)
 * Favicon
 * Toggle Anonymous Registration
 * Toggle User Profiles
 * Database Connection String
 * Toastr Notifications Style Options
+* Footer text
 * More (TBD)
 
-These settings should be database-independent. Perhaps in a json file or something like that.
+These settings should be database-independent. Perhaps in an editable json file or something like that.
 
 ## 6. Dynamic Security
 - [ ] Not Yet Implemented
 
 Obviously not any visitor should have the ability to change your dataviews, so some sort of security framework would need to be implemented. Logging in, registration, usernames, passwords, profiles, browser cookies, the whole shebang. Initially, we'll only need to determine whether the visitor is an "admin" or a "moderator" or a "visitor", which would determine whether they can configure and create dataviews, or just edit their configured content, or just view the data, respectively. After that, it would probably be a good idea to implement custom "roles" where you can set which roles can access which dataviews, and which operations they can perform on them.
-Ideally, it would be best to also be able to use SSO services such as Office 365, Google, Facebook, Twitter, etc. But that would be much harder to implement due to the SSL requirements. But it could also be a great learning experience.
+Ideally, it would be best to also be able to use SSO services such as Office 365, Google, Facebook, Twitter, etc. But that would be much harder to implement due to the SSL and OAuth requirements. But it could also be a great learning experience.
 
 ## 7. Scheduled Subscriptions
 - [ ] Not Yet Implemented
@@ -67,4 +71,4 @@ Okay this is _really_ crazy, but could also be very cool and useful for some sce
 
 ## More?
 
-The AdminLTE 2.4.5 web template has a lot of very cool features. It'll be interesting to see how many of them I can implement dynamically, and how well it would eventually work. Also, AdminLTE version 3 is currently being developed, so it would be interesting to see what other awesome features that could expose.
+The AdminLTE 2.4.5 web template has a lot of very cool features. It'll be interesting to see how many of them I can implement dynamically, and how well it would eventually work. Also, AdminLTE version 3 is currently being developed, so it would be interesting to see what other awesome features that would expose.
