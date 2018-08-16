@@ -5,8 +5,11 @@ I'm not sure how soon I'll be able to get to implementing these features, but th
 - [x] Implemented
 
 Fully functional and customizable data-tables (sort, search, pagination), including bootstrap modals for editing/adding/deleting.
+
 Uses AngularJS for asynchronous loading of data.
+
 Uses Classic ASP for dynamic fields presentation and layout.
+
 Uses [toastr notifications](https://codeseven.github.io/toastr/) for confirmation and error messages.
 
 ![Toastr notification messages](https://github.com/EitanBlumin/CRUDE-ASP/raw/master/docs/images/dataview_basic_toastr.png)
@@ -25,15 +28,20 @@ Uses [toastr notifications](https://codeseven.github.io/toastr/) for confirmatio
 - [x] Implemented
 
 The navigation sidebar is fully configurable, including hierarchical links.
+
 Each link can either point to one of the data views, or to a custom URL.
+
 If a link points to a dataview, it would automatically be visibly set as "active" when its dataview is opened.
+
 If a link points to a different page, then it would automatically be set as "active" when that page is viewed.
+
 A navigation link can be "activated" by more than one dataview (in case there are dataviews that link to each other, and/or if there's a hierarchy between them).
 
 ## 3. Data View Action Buttons
 - [ ] Not Yet Implemented
 
 Each dataview can have, in addition to its data displayed, also a set of customizable "action buttons".
+
 Each such an action button can be either one of the following:
   - Regular HTTP link
   - AngularJS (ng-click) event/function
