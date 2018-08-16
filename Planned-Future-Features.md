@@ -15,7 +15,8 @@ Fully functional datatables (sort, search, pagination), modals for editing/addin
 - [ ] Print Table button
 - [ ] Export to CSV button
 - [ ] Send by Email button
-- [ ] Import from CSV button
+- [ ] Import from CSV button.
+- [ ] Create database table based on DataView configuration (frontend-to-backend in addition to backend-to-frontend)
 
 ## 2. Configurable Recursive Navigation
 - [x] Implemented
