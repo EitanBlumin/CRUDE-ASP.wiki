@@ -44,7 +44,7 @@ Each dataview can have, in addition to its data displayed, also a set of customi
 
 Each such an action button can be either one of the following:
   - Regular HTTP link
-  - AngularJS (ng-click) event/function
+  - Client side custom function in AngularJS (ng-click event/function)
   - Custom database T-SQL command
   - Parameterized database T-SQL command (will use a modal dialog to set parameter values before execution, and/or use pre-configured "default" values)
 
@@ -54,7 +54,7 @@ Action buttons could be placed either at the top of the page, and even be format
 - [ ] Not Yet Implemented
 
 Using the free javascript chart libraries (chart.js, morris.js, Flot, inline charts), I want to make it possible to present configurable chart data, instead of or in addition to the regular datatables.
-This is NOT going to be easy to implement, I fear the day when I'll reach this...
+Unfortunately I have no experience with this sort of thing at all... This is NOT going to be easy to implement for me...
 But it's such a cool idea I just won't forgive myself for not doing it.
 
 ## 5. Site-Wide Settings
@@ -73,7 +73,7 @@ The following "global" settings should be easily configurable:
 * Footer text
 * More (TBD)
 
-These settings should be database-independent. Perhaps in an editable json file or something like that.
+These settings should be database-independent. Perhaps in an editable json file or web.config or something like that.
 
 ## 6. Dynamic Security
 - [ ] Not Yet Implemented
