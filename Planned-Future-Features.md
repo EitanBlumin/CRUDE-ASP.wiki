@@ -1,5 +1,5 @@
 # (Planned) Key Features
-I'm not sure how soon I'll be able to get to implementing these features, but this is what I have planned:
+This is an outline of what I have planned:
 
 ## 1. [Data Views with Angular-DataTables](https://github.com/EitanBlumin/CRUDE-ASP/wiki/Data-Views)
 - [x] Implemented
