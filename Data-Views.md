@@ -25,6 +25,7 @@ When creating a dataview, you can set the following properties dynamically:
 
 * **Title** - will be displayed at the top of the page.
 * **Description** - a richly formatted free-text that will be displayed below the title.
+* **Data Source** - select the relevant connection string from the list configured in the site's web.config file.
 * **Main table name** - only one per dataview. Although, technically, you could also specify here a Database _View_ to link several tables.
 * **Primary Key** - _must be a single, numeric column_ from the main table. This is what will be used for identifying specific rows when editing and deleting.
 * **Order By** - you can set the column set used for the initial sorting of the datatable.
@@ -56,6 +57,9 @@ When creating a dataview, you can set the following properties dynamically:
 ## Data View Fields
 
 After setting the source for the data view (either a table, a view, or a stored procedure), it's time to setup the fields (i.e. columns) that you'd want to present.
+
+When first creating a new data view, and/or there are no fields configured yet, you can click on the button that says "Click here to auto-create fields based on table schema". This will auto-generate fields for all the table's columns (except the primary key), and configure them as best as possible. This includes auto-detection of relationships with other tables using foreign keys.
+
 For each such field, you can set the following properties:
 
 * **Label** - the text that will be displayed to the user.
