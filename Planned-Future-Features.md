@@ -35,6 +35,8 @@ If a link points to a dataview, it would automatically be visibly set as "active
 
 If a link points to a different page, then it would automatically be set as "active" when that page is viewed.
 
+Also, a navigation link may optionally have a setting telling it that its target should be opened inside an IFRAME object. In this case, clicking on the navigation link will open a special page which would receive the navigation item ID as a parameter, and this special page will open the designated target inside an IFRAME window. This would be a good feature for opening resources outside the portal (for example, third party web apps such as Sharepoint, or SQL Server Reporting Services).
+
 A navigation link can be "activated" by more than one dataview (in case there are dataviews that link to each other, and/or if there's a hierarchy between them).
 
 ## 3. Data View Action Buttons
