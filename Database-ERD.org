@@ -2,7 +2,7 @@
 *NOTE: this page is work-in-progress and is subject to change frequently*
 #+END_QUOTE
 
-This page contains details about the database tables that would be a part of the CRUDE-NET project.
+This page contains details about the database tables that would be a part of the CRUDE-ASP project.
 
 In this page:
 
