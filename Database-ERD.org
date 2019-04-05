@@ -14,7 +14,6 @@ In this page:
 - [[#crudedataviewaction][crude.DataViewAction]]
 - [[#crudedataviewactionparameter][crude.DataViewActionParameter]]
 - [[#crudedataviewchart][crude.DataViewChart]]
-- [[#crudecomment][crude.Comment]]
 - [[#crudeuser][crude.User]]
 - [[#cruderole][crude.Role]]
 - [[#crudepermissionsegment][crude.PermissionSegment]]
@@ -388,7 +387,6 @@ Determines the permissions configured per each role, for each permission segment
   - Delete
   - Execute
   - Charts
-  - Queries
   - More (TBD)
 | =PrivateGrantSet= |Int|A bitwise multi value used for toggling for which operations the role is granted permission *for records created by current user* . Possible values:
   - View
@@ -398,7 +396,6 @@ Determines the permissions configured per each role, for each permission segment
   - Delete
   - Execute
   - Charts
-  - Queries
   - More (TBD)
 | =PrivateDenySet= |Int|A bitwise multi value used for toggling for which operations the role is denied permission *on records created by current user* . Possible values:
   - View
@@ -408,18 +405,18 @@ Determines the permissions configured per each role, for each permission segment
   - Delete
   - Execute
   - Charts
-  - Queries
   - More (TBD)
 
 * crude.AuthProvider
 
-A table holding settings of various SSO authentication service providers (i.e. OAuth and OAuth2), such as: Facebook, Google, Twitter, Office365, LinkedIn, Yammer, etc.
+A table holding settings of various SSO authentication service providers (i.e. OAuth and OAuth2), such as: Facebook, Google, Twitter, Microsoft, LinkedIn, Yammer, etc.
 
 |Column Name|Data Type|Description|
 |---+---+----|
 | =ProviderID= |Auto Increment|Primary Key|
 | =ProviderName= |String|Name of the service provider|
 | =Enabled= |Boolean|Sets whether to allow users to login using this service provider|
+| =EndpointURL= |String|URL for the OAuth authentication endpoint.|
 | =LogoImage= |String|Path to service provider's logo image|
 | =IconImage= |String|Path to service provider's icon image|
 | =ClientID= |String|Site/Authentication Key or Client ID|
@@ -455,33 +452,13 @@ Theoretically, this entity may not be needed, if one was to create a data view w
 | =SEOTags= |String|SEO meta tags|
 | =SEOAuthor= |String|SEO meta author|
 
-* crude.NavMenu
+* crude.Navigation
 
-A logical group of navigation items, whose location in the site layout could be configured. For example: top navigation bar, side navigation bar, opposite side navigation bar, etc.
-
-|Column Name|Data Type|Description|
-|---+---+----|
-| =MenuId= |Auto Increment|Primary Key|
-| =PermissionSegmentId= |Foreign Key|References [[#crudePermissionSegment][crude.PermissionSegment]]|
-| =MenuName= |String(100)|Logical name for the menu (internal name, not displayed to visitors)|
-| =Title= |String(100)|Header for the menu to be displayed to visitors (optional)|
-| =Glyph= |String(100)|CSS class name to be used as a glyph icon (optional). Example: "fas fa-question-circle".|
-| =MenuLocation= |Enum|Sets the location of the menu in the site's layout. Possible options:
-  - Side Bar
-  - Top Bar
-  - Opposite Side Bar
-| =MenuOrder= |Int|Number used for determining this menu's sort order, if there's more than one menu in the same location.|
-
-* crude.NavMenuItem
-
-Equivalent of CRUDE-ASP's =Navigation=.
-
-Each navigation item would belong to a specific NavMenu.
+Recursive navigation menu items for the side navbar.
 
 |Column Name|Data Type|Description|
 |---+---+----|
 | =NavID= |Auto Increment|Primary Key|
-| =MenuID= |Foreign Key|References [[#crudeNavMenu][crude.NavMenu]]|
 | =ParentNavId= |Foreign Key|References *crude.NavMenuItem* (recursive)|
 | =Label= |String(100)|Item text to be displayed to users|
 | =NavOrder= |Int|Number determining the sorting order of the menu items|
@@ -528,13 +505,11 @@ The template for "in" is:
 
 * crude.FieldType
 
-Shared lookup table between [[Field-Types][field types]] and parameter types.
+Shared lookup table between field types and parameter types.
 
 Will also define which filter operators are valid for which data types, and which types can be used by action parameters.
 
 Depending on whether this is possible in the programming language, this table may also contain information about how the data type may be implemented (various templates for the view layer, validations, etc.). If this is possible, it would allow us to very easily extend the list of data types. An alternative would be to use a standardized file naming convention for loading partial files implementing the functionality of each type.
-
-[[Field-Types#custom-field-types][More info about custom field types]].
 
 |Column Name|Data Type|Description|
 |---+---+----|
