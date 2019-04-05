@@ -1,12 +1,12 @@
 # (Planned) Key Features
 This is an outline of what I have planned:
 
-## 1. [Data Views with Angular-DataTables](https://github.com/EitanBlumin/CRUDE-ASP/wiki/Data-Views)
+## 1. [Data Views with DataTables](https://github.com/EitanBlumin/CRUDE-ASP/wiki/Data-Views)
 - [x] Implemented
 
 Fully functional and customizable data-tables (sort, search, pagination), including bootstrap modals for editing/adding/deleting.
 
-Uses AngularJS for asynchronous loading of data.
+Uses jQuery for asynchronous loading of data.
 
 Uses Classic ASP for dynamic fields presentation and layout.
 
@@ -18,8 +18,8 @@ Uses [toastr notifications](https://codeseven.github.io/toastr/) for confirmatio
 
 ### More crazy dataview ideas:
 
-- [ ] Print Table button
-- [ ] Export to CSV button
+- [X] Print Table button
+- [X] Export to CSV button
 - [ ] Send by Email button
 - [ ] Import from CSV button.
 - [ ] Create database table based on DataView configuration (frontend-to-backend in addition to backend-to-frontend)
