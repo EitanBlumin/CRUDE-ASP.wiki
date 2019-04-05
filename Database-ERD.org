@@ -10,12 +10,7 @@ In this page:
 - [[#crudeconfiguration][crude.Configuration]]
 - [[#crudedatasource][crude.DataSource]]
 - [[#crudedataview][crude.DataView]]
-- [[#crudedataviewpanelgroup][crude.DataViewPanelGroup]]
-- [[#crudedataviewpanel][crude.DataViewPanel]]
 - [[#crudedataviewfield][crude.DataViewField]]
-- [[#crudedataviewgridpanel][crude.DataViewGridPanel]]
-- [[#crudedataviewquerygroup][crude.DataViewQueryGroup]]
-- [[#crudedataviewquery][crude.DataViewQuery]]
 - [[#crudedataviewaction][crude.DataViewAction]]
 - [[#crudedataviewactionparameter][crude.DataViewActionParameter]]
 - [[#crudedataviewchart][crude.DataViewChart]]
@@ -27,21 +22,18 @@ In this page:
 - [[#cruderolepermissions][crude.RolePermissions]]
 - [[#crudeauthprovider][crude.AuthProvider]]
 - [[#crudecustompage][crude.CustomPage]]
-- [[#crudenavmenu][crude.NavMenu]]
-- [[#crudenavmenuitem][crude.NavMenuItem]]
+- [[#crudenavigation][crude.Navigation]]
 - [[#crudefilteroperator][crude.FilterOperator]]
 - [[#crudefieldtype][crude.FieldType]]
 
 * True Show of Strength
 
-The CRUDE-NET platform is very extensive and contains many database tables needed for its implementation and management.
+The CRUDE platform is very extensive and contains many database tables needed for its implementation and management.
 However, a true show of strength of the CRUDE platform, would be to implement the management of these tables using the very platform they're used for implementing.
 
 In other words: Use the CRUD generator platform to manage the CRUD generator platform.
 
 If all functionality needed for the management of these tables can be implemented using the CRUDE platform itself, that would, indeed, be a True Show of Strength of the CRUDE platform, right off the shelf.
-
-/(only exception, possibly, would be the management of the navigation menu items, which would be managed using an editable treeview control)/
 
 Also, leveraging the crud generator abilities for the administrative sections should tremendously reduce development time and effort, since we won't need to hard-code these sections ourselves.
 
@@ -54,7 +46,7 @@ Each setting would have its own column in this table. Please see [[Site-Settings
 * crude.DataSource
 
 The data source would be the equivalent of a connection string, defining the source server, authentication and default database. However, this table won't contain the connection string itself.
-This table could be managed dynamically, but the actual use of it would be by correlating the data from it with a secured configuration file (i.e appSettings.json or web.config or something equivalent). This is so that we won't save secure connection strings inside the database.
+This table could be managed dynamically, but the actual use of it would be by correlating the data from it with a secured configuration file (i.e web.config). This is so that we won't save secure connection strings inside the database.
 
 In other words, this table would contain identifiers that the controller layer would know to look for in a secure configuration file, to find the actual connection string.
 
@@ -84,21 +76,16 @@ Each record in this table represents a single data model, with a single underlyi
 | =ViewId= |Auto Increment|Primary Key|
 | =Published= |Boolean|Determines whether this dataview is accessible to end users (otherwise it's only accessible to admins)|
 | =PermissionSegmentId= |Foreign Key|References [[#crudePermissionSegment][crude.PermissionSegment]]|
-| =ControllerName= |String(100)|A unique name to be used as a route (slug) to this module's controller. Must be small case in English, without spaces or special characters. Will be used in routing, simplifying URLs. For example: "http://<myportaladdress>/customers" would be a URL for a data view with "customers" as controller name.|
 | =Title= |String(100)|Used as page title|
 | =Description= |String(max)|Rich free-text displayed on the main component page|
-| =Entity= |String(100)|User's object name for the database object. For example: "contact". Default value: "item"|
-| =Entities= |String(100)|Plural for entity. Default value: "items"|
 | =DataSourceId= |Foreign key|References crude.DataSource. Would be used for getting the connection string identifier name as configured in appSettings.json or web.config's list of connection strings|
 | =DBTable= |String(300)|Name of driving table for the component|
 | =DBPKColumn= |String(255)|Name of the primary key column used as record identifier|
-| =DBUserColumn= |String(255)|In multiple-users environment, specify the column name of the “author column” designating the specific user author of the record. Default is NULL which means the feature is disabled for this component|
 | =DBOrderBy= |String(1000)|List of column names to include in the default "order by" SQL clause|
 | =DBWhere= |String(4000)|SQL where clause to limit the dataset manipulated, must use the alias "T" for the driving table. Example: "T.Deleted <> 1 AND T.DateAdded > GETDATE()-360" |
-| =SPSource= |String(300)|Name of the stored procedure for paging search results. Replaces =DBTable= as source. Expected parameters: @SQLdeclare, @SQLwhere, @SQLorderby, @PageSize, @PageNumber, @UserId|
-| =SPGetOne= |String(300)|Name of stored procedure for retrieving details of a single record. Expected parameters: @ItemID, @UserID.
-| =SPDelete= |String(300)|Name of the stored procedure for deleting records. Expected parameters: @ItemID, @UserId.|
-| =SPModify= |String(300)|Name of the stored procedure for updating or inserting records. Expected parameters: @ItemID (null if inserting), @UserID, @Field1, @Field2, etc... (one parameter per each editable field, ordered).|
+| =SPSource= |String(300)|Name of the stored procedure for paging search results. Replaces =DBTable= as source. Expected parameters: @SQLdeclare, @SQLwhere, @SQLorderby, @PageSize, @PageNumber|
+| =SPDelete= |String(300)|Name of the stored procedure for deleting records. Expected parameters: @ItemID.|
+| =SPModify= |String(300)|Name of the stored procedure for updating or inserting records. Expected parameters: @ItemID (null if inserting), @Field1, @Field2, etc... (one parameter per each editable field, ordered).|
 | =LOVValueField= |String|If this field is set, it enables this dataview to be used as a list of values. This determines the database column name that should be used as the value.|
 | =LOVTitleField= |String|Determines the database column that should be used as the label in a list of values. If not set, the value field will be used instead.|
 | =LOVGroupField= |String|Determines the database column that should be used as the group label in a list of values. If not set, items won't be grouped.|
@@ -148,78 +135,8 @@ Each record in this table represents a single data model, with a single underlyi
   - Enable Row Details ([[https://datatables.net/examples/server_side/row_details.html][more info]])
   - Enable Row Selection (allows bulk actions on selected rows) ([[https://datatables.net/extensions/select][more info]])
   - Enable Fixed Headers ([[https://datatables.net/extensions/fixedheader/][more info]])
-| =CSSTitle= |String|CSS class for the page title. Default: "" (base h1 style)|
-| =CSSDescription= |String|CSS class for the page description. Default: "" (base p style)|
 | =CSSTable= |String|CSS class for the data table. Default: "table table-bordered table-striped table-hover"|
-| =CSSAddBtn= |String|CSS class for the "add" button. Default: "btn btn-success btn-sm"|
-| =CSSEditBtn= |String|CSS class for the "edit" button. Default: "btn btn-success btn-sm"|
-| =CSSDeleteBtn= |String|CSS class for the "delete" button. Default: "btn btn-danger btn-sm"|
-| =CSSCloneBtn= |String|CSS class for the "clone" button. Default: "btn btn-info btn-sm"|
-| =CSSSaveBtn= |String|CSS class for the "save" buttons. Default: "btn btn-success"|
-| =CSSCancelBtn= |String|CSS class for the "cancel" button. Default: "btn btn-default"|
 | =DBDTRowClassColumn= |String (255)|Optional database column (SQL name) containing the CSS class name to be used as DT_RowClass which sets the class of the TR element. Example value: "table-success".|
-| =PanelGroupsType= |Enum|Sets the type of panel groups, determining how they would look like ([[https://getbootstrap.com/docs/4.3/components/navs/][more info]]). Possible values:
-  - Tabs
-  - Pills
-  - Nav Links
-  - Vertical Tabs
-  - Vertical Pills
-  - Vertical Nav Links
-  - Accordion
-  - Wizard Steps
-| =PanelGroupFlags= |Int|A bitwise multi-value field for various toggles. Possible options:
-  - Enable Scroll Spy (Relevant to horizontal and vertical pills, tabs and nav items only. Shows all panel groups in the same page, and enables a [[https://startbootstrap.com/templates/scrolling-nav/][ScrollSpy]] control for navigation.)
-  - Fixed Menu (if enabled, the panel group menu will be fixed on screen, serving as another navbar)
-
-* crude.DataViewPanelGroup
-
-Equivalent of Evolutility's =tab= element.
-
-Panel Groups are used to divide a page into several "pseudo-pages" that would contain different sets of panels displayed separately. A panel group contains one or more panels and fields.
-The panel groups can be displayed as:
-
-- Nav Links
-- Tabs
-- Pill Tabs
-- Accordion
-- Wizard Steps
-
-Panel group items can either be displayed horizontally at the top of the page, or vertically at the side of the page, depending on the data view configuration.
-
-|Column Name|Data Type|Description|
-|---+---+----|
-| =GroupID= |Auto Increment|Primary Key|
-| =ViewID= |Foreign Key|References [[#crudeDataView][crude.DataView]]|
-| =PermissionSegmentID= |Foreign Key|References [[#crudePermissionSegment][crude.PermissionSegment]]. Default: NULL (inherit from DataView).|
-| =Label= |String(100)|Group title to be displayed to users|
-| =Glyph= |String(100)|CSS class name to be used as a glyph icon (optional). Example: "fas fa-book".|
-| =Logo= |String(255)|An optional image file to be used as the group's "logo" (similar to Glyph).|
-| =Description= |String(max)|A rich-text description to be displayed at the top of the group|
-| =GroupOrder= |Int|A number representing the order in which the group should be displayed|
-| =CSSGroup= |String|CSS class for the group element. Default: "" (use base styling based on group types).|
-
-* crude.DataViewPanel
-
-Equivalent of Evolutility's =panel= element.
-
-Panels are used to visually group fields on the screen (in edit and view modes).
-
-|Column Name|Data Type|Description|
-|---+---+----|
-| =PanelID= |Auto Increment|Primary Key|
-| =GroupID= |Foreign Key|References [[#crudeDataViewPanelGroup][crude.DataViewPanelGroup]]|
-| =PermissionSegmentID= |Foreign Key|References [[#crudePermissionSegment][crude.PermissionSegment]]. Default: NULL (inherit from Panel Group).|
-| =Label= |String(100)|The panel's title to be displayed to users|
-| =Glyph= |String(100)|CSS class name to be used as a glyph icon (optional). Example: "fas fa-address-card".|
-| =Logo= |String(255)|An optional image file to be used as the panel's "logo" (similar to Glyph).|
-| =Description= |String(max)|A rich-text description to be displayed at the top of the panel|
-| =PanelOrder= |Int|A number representing the order in which the panel should be displayed|
-| =Width= |Int|A number between 1 and 100, representing in percents how much space the panel would take horizontally|
-| =Flags= |Int|A bitwise multi-value field for various toggles. Possible options:
-  - Optional (whether to skip the panel from displaying, if every field contained is empty and optional. In View mode only).
-  - Collapsible (whether to allow users to collapse/expand this panel)
-  - Closed By Default (if this panel is collapsible, enabling this will make it collapsed by default)
-| =CSSPanel= |String|CSS class for the panel element. Default is '' (using base element styling)|
 
 * crude.DataViewField
 
@@ -230,7 +147,7 @@ The data view fields represent fields on the screen, and database columns at onc
 |Column Name|Data Type|Description|
 |---+---+----|
 | =FieldID= |Auto Increment|Primary Key|
-| =PanelID= |Foreign Key|References [[#crudeDataViewPanel][crude.DataViewPanel]]|
+| =ViewId= |Foreign Key|References [[#crudeDataView][crude.DataView]]|
 | =FieldLabel= |String(100)|The field title visible to users|
 | =FieldIdentifier= |String (100)|Short text to use as a unique identifier for this field within the dataview. This identifier will be used when replacing placeholders in various expressions. For example: If "MyField" is specified as the identifier, then you can use ={{row[MyField]}}= as a placeholder for it in other fields. If not specified, it would default to "Field_x" where x would be the FieldId. For example: "Field_123", and then ={{row[Field_123]}}= would be the placeholder. [[Expression-Placeholders]][more info about expression placeholders]]|
 | =Glyph= |String(100)|CSS class name to be used as a glyph icon to prepend to the field (optional). Example: "fas fa-at".|
@@ -273,14 +190,9 @@ The data view fields represent fields on the screen, and database columns at onc
   - Allow in Advanced Search
   - Sortable
 | =URLPath= |String(4000)|Expression to be used as URL path. Turns the field text into a clickable link. The expression can contain field placeholders. For example: ={{row[Field_3]}}= or ={{this}}= (the placeholder ={{this}}= is a special placeholder which will be replaced by the data value of the current field, i.e =DBColumn= ).|
-| =CSSViewLabel= |String|CSS class for this field's label element while viewing a single item. Default: "" (base styling of text)|
-| =CSSEditLabel= |String|CSS class for this field's label element while editing or adding a single item. Default: "" (base styling of label element)|
-| =CSSCell= |String|CSS class for how the field would look like in the data table (TBD: using either a span or div tag). Default value: "" which means base text styling, and in case of =url= field types default is: "btn btn-link".|
-| =CSSColumnHeader= |String|CSS class for this field's column header element in the data table. Default: "" (base styling of th element)|
 | =DBColumn= |String(255)|Database source column (SQL name) for the field|
 | =DBColumnImage= |String(255)|Optional database column (SQL name) containing the filename of the image to display for this field.|
 | =DBColumnGlyph= |String(255)|Optional database column (SQL name) containing the CSS class name to use as a glyph for this field.|
-| =DBDTCellClassColumn= |String (255)|Optional database column (SQL name) containing the CSS class name which sets the class of the cell in the data table. Example values: "alert alert-danger", "text-success", "text-warning".|
 | =LOVViewId= |Foreign key|References [[#crudedataview][crude.DataView]]. To be used for displaying values for list of values field types (lookup and multi value)|
 | =LOVType= |Enum|The display type of the list of values. Possible options:
     - Default (based on dataview default list of values type)
@@ -290,55 +202,6 @@ The data view fields represent fields on the screen, and database columns at onc
     - Buttons
     - Switches
 | =LOVIsMultiple= |Boolean|Determines whether single value or multi value|
-
-* crude.DataViewGridPanel
-
-Equivalent of Evolutility's =panel-details= .
-
-Grid Panels allow for nested sub-entities within the driving entities. In other words, it allows for hierarchical data and adds the feature of master-details. The sub-entity (or detail) can be edited within the page as a grid, or by linking to another page using the sub-entity as its driving entity.
-
-The screenshot below shows an order. The master is composed of 3 panels, one panel-details and another panel for the total.
-
-[[http://www.evolutility.org/doc/pix/ui/panel-details.gif]]
-
-|Column Name|Data Type|Description|
-|---+---+----|
-| =GridPanelID= |Auto Increment|Primary Key|
-| =PanelID= |Foreign Key|References [[#crudeDataViewPanel][crude.DataViewPanel]]. Used for determining the position of the grid on the screen, based on within which panel it's nested.|
-| =ViewID= |Foreign Key|References [[#crudeDataView][crude.DataView]]. Used for configuring the DB table source and fields.|
-| =DBFKColumn= |String(255)|Sets the database column name in the child data view which would serve as a foreign key to the master data view's primary key column. This column would be automatically filtered while displaying the grid, and it would automatically be filled when adding new records in the grid.|
-| =Flags= |Int|A bitwise multi-value field for setting various toggles. Possible options TBD (for future use)|
-
-* crude.DataViewQueryGroup
-
-Equivalent of Evolutility's =queries= also know as "Selections"
-
-It is possible to add canned queries as a "Selections" button on the toolbar.
-
-Queries are also grouped into Query Groups.
-
-|Column Name|Data Type|Description|
-|---+---+----|
-| =QueryGroupID= |Auto Increment|Primary Key|
-| =ViewID= |Foreign Key|References [[#crudeDataView][crude.DataView]]|
-| =Label= |String(255)|Group title|
-| =Glyph= |String(100)|CSS class name to be used as a glyph icon (optional). Example: "fas fa-archive".|
-| =Description= |String(max)|Introduction rich-text displayed above the list of queries.|
-| =GroupOrder= |Int|Number determining the order in which the query group will be displayed within the list of groups (if there's more than one).|
-
-* crude.DataViewQuery
-
-Equivalent of Evolutility's =query= used within "Selections".
-
-|Column Name|Data Type|Description|
-|---+---+----|
-| =QueryID= |Auto Increment|Primary Key|
-| =QueryGroupID= |Foreign Key|References [[#crudeDataViewQueryGroup][crude.DataViewQueryGroup]]|
-| =Label= |String(255)|Query title|
-| =Glyph= |String(100)|CSS class name to be used as a glyph icon (optional). Example: "fas fa-exclamation-circle".|
-| =QueryOrder= |Int|Number determining the order in which the query will be displayed within the list.|
-| =QueryIdentifier= |String(50)|Key used to identity each query within the list. Each key can be used in links within the page to force the control to display the corresponding query. Example: Assuming "sfo" is a QueryIdentifier you entered for one of the queries, a link to it would look like this: "<a href="javascript:__doPostBack('evo1','q:sfo')">Restaurants in San Francisco</a>"|
-| =DBWhere= |String(4000)|SQL Where clause for the query (will be appended to the regular query of the parent data view)|
 
 * crude.DataViewAction
 
@@ -437,12 +300,6 @@ Parameters for http links would be appended to the URL querystring. DB Commands 
 Configures the set of charts that would be available for a data view.
 
 Defines the type of chart (line, area, pie, bubble, bars, etc.) and the various dimensions as needed (x, y, z) mapped to database columns or expressions.
-
-TBA
-
-* crude.Comment
-
-Equivalent of Evolutility's =EVOL_Comment=.
 
 TBA
 
