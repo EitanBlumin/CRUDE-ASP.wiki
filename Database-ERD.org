@@ -7,23 +7,23 @@ This page contains details about the database tables that would be a part of the
 In this page:
 
 - [[#true-show-of-strength][True Show of Strength]]
-- [[#crudeconfiguration][crude.Configuration]]
-- [[#crudedatasource][crude.DataSource]]
-- [[#crudedataview][crude.DataView]]
-- [[#crudedataviewfield][crude.DataViewField]]
-- [[#crudedataviewaction][crude.DataViewAction]]
-- [[#crudedataviewactionparameter][crude.DataViewActionParameter]]
-- [[#crudedataviewchart][crude.DataViewChart]]
-- [[#crudeuser][crude.User]]
-- [[#cruderole][crude.Role]]
-- [[#crudepermissionsegment][crude.PermissionSegment]]
-- [[#crudeuserroles][crude.UserRoles]]
-- [[#cruderolepermissions][crude.RolePermissions]]
-- [[#crudeauthprovider][crude.AuthProvider]]
-- [[#crudecustompage][crude.CustomPage]]
-- [[#crudenavigation][crude.Navigation]]
-- [[#crudefilteroperator][crude.FilterOperator]]
-- [[#crudefieldtype][crude.FieldType]]
+- [[#portalconfiguration][portal.Configuration]]
+- [[#portaldatasource][portal.DataSource]]
+- [[#portaldataview][portal.DataView]]
+- [[#portaldataviewfield][portal.DataViewField]]
+- [[#portaldataviewaction][portal.DataViewAction]]
+- [[#portaldataviewactionparameter][portal.DataViewActionParameter]]
+- [[#portaldataviewchart][portal.DataViewChart]]
+- [[#portaluser][portal.User]]
+- [[#portalrole][portal.Role]]
+- [[#portalpermissionsegment][portal.PermissionSegment]]
+- [[#portaluserroles][portal.UserRoles]]
+- [[#portalrolepermissions][portal.RolePermissions]]
+- [[#portalauthprovider][portal.AuthProvider]]
+- [[#portalcustompage][portal.CustomPage]]
+- [[#portalnavigation][portal.Navigation]]
+- [[#portalfilteroperator][portal.FilterOperator]]
+- [[#portalfieldtype][portal.FieldType]]
 
 * True Show of Strength
 
@@ -36,13 +36,13 @@ If all functionality needed for the management of these tables can be implemente
 
 Also, leveraging the crud generator abilities for the administrative sections should tremendously reduce development time and effort, since we won't need to hard-code these sections ourselves.
 
-* crude.Configuration
+* portal.Configuration
 
 Controls various site settings.
 
 Each setting would have its own column in this table. Please see [[Site-Settings][Site Settings]] for list of settings.
 
-* crude.DataSource
+* portal.DataSource
 
 The data source would be the equivalent of a connection string, defining the source server, authentication and default database. However, this table won't contain the connection string itself.
 This table could be managed dynamically, but the actual use of it would be by correlating the data from it with a secured configuration file (i.e web.config). This is so that we won't save secure connection strings inside the database.
@@ -64,7 +64,7 @@ In other words, this table would contain identifiers that the controller layer w
 
 More fields are TBD.
 
-* crude.DataView
+* portal.DataView
 
 Equivalent of Evolutility's =form= element.
 
@@ -74,10 +74,10 @@ Each record in this table represents a single data model, with a single underlyi
 |---+---+----|
 | =ViewId= |Auto Increment|Primary Key|
 | =Published= |Boolean|Determines whether this dataview is accessible to end users (otherwise it's only accessible to admins)|
-| =PermissionSegmentId= |Foreign Key|References [[#crudePermissionSegment][crude.PermissionSegment]]|
+| =PermissionSegmentId= |Foreign Key|References [[#portalPermissionSegment][portal.PermissionSegment]]|
 | =Title= |String(100)|Used as page title|
 | =Description= |String(max)|Rich free-text displayed on the main component page|
-| =DataSourceId= |Foreign key|References crude.DataSource. Would be used for getting the connection string identifier name as configured in appSettings.json or web.config's list of connection strings|
+| =DataSourceId= |Foreign key|References portal.DataSource. Would be used for getting the connection string identifier name as configured in appSettings.json or web.config's list of connection strings|
 | =DBTable= |String(300)|Name of driving table for the component|
 | =DBPKColumn= |String(255)|Name of the primary key column used as record identifier|
 | =DBOrderBy= |String(1000)|List of column names to include in the default "order by" SQL clause|
@@ -137,7 +137,7 @@ Each record in this table represents a single data model, with a single underlyi
 | =CSSTable= |String|CSS class for the data table. Default: "table table-bordered table-striped table-hover"|
 | =DBDTRowClassColumn= |String (255)|Optional database column (SQL name) containing the CSS class name to be used as DT_RowClass which sets the class of the TR element. Example value: "table-success".|
 
-* crude.DataViewField
+* portal.DataViewField
 
 Equivalent of Evolutility's =field= element.
 
@@ -146,7 +146,7 @@ The data view fields represent fields on the screen, and database columns at onc
 |Column Name|Data Type|Description|
 |---+---+----|
 | =FieldID= |Auto Increment|Primary Key|
-| =ViewId= |Foreign Key|References [[#crudeDataView][crude.DataView]]|
+| =ViewId= |Foreign Key|References [[#portalDataView][portal.DataView]]|
 | =FieldLabel= |String(100)|The field title visible to users|
 | =FieldIdentifier= |String (100)|Short text to use as a unique identifier for this field within the dataview. This identifier will be used when replacing placeholders in various expressions. For example: If "MyField" is specified as the identifier, then you can use ={{row[MyField]}}= as a placeholder for it in other fields. If not specified, it would default to "Field_x" where x would be the FieldId. For example: "Field_123", and then ={{row[Field_123]}}= would be the placeholder. [[Expression-Placeholders]][more info about expression placeholders]]|
 | =Glyph= |String(100)|CSS class name to be used as a glyph icon to prepend to the field (optional). Example: "fas fa-at".|
@@ -192,7 +192,7 @@ The data view fields represent fields on the screen, and database columns at onc
 | =DBColumn= |String(255)|Database source column (SQL name) for the field|
 | =DBColumnImage= |String(255)|Optional database column (SQL name) containing the filename of the image to display for this field.|
 | =DBColumnGlyph= |String(255)|Optional database column (SQL name) containing the CSS class name to use as a glyph for this field.|
-| =LOVViewId= |Foreign key|References [[#crudedataview][crude.DataView]]. To be used for displaying values for list of values field types (lookup and multi value)|
+| =LOVViewId= |Foreign key|References [[#portaldataview][portal.DataView]]. To be used for displaying values for list of values field types (lookup and multi value)|
 | =LOVType= |Enum|The display type of the list of values. Possible options:
     - Default (based on dataview default list of values type)
     - Dropdown combo box
@@ -202,7 +202,7 @@ The data view fields represent fields on the screen, and database columns at onc
     - Switches
 | =LOVIsMultiple= |Boolean|Determines whether single value or multi value|
 
-* crude.DataViewAction
+* portal.DataViewAction
 
 Each dataview can have, in addition to its data displayed, also a set of customizable "action buttons".
 
@@ -213,10 +213,10 @@ After activating an action, a modal will be displayed with the text string retur
 |Column Name|Data Type|Description|
 |---+---+----|
 | =ActionID= |Auto Increment|Primary Key|
-| =ViewID= |Foreign Key|References [[#crudeDataView][crude.DataView]]|
-| =PermissionSegmentID= |Foreign Key|References [[#crudePermissionSegment][crude.PermissionSegment]]. Default: NULL (inherit from DataView).|
+| =ViewID= |Foreign Key|References [[#portalDataView][portal.DataView]]|
+| =PermissionSegmentID= |Foreign Key|References [[#portalPermissionSegment][portal.PermissionSegment]]. Default: NULL (inherit from DataView).|
 | =IsPerRow= |Boolean|Determines whether this action button is per each row, or otherwise as a button on the toolbar.|
-| =ParentActionID= |Foreign Key|References *crude.DataViewAction* (recursive)|
+| =ParentActionID= |Foreign Key|References *portal.DataViewAction* (recursive)|
 | =ActionType= |Enum|Determines the type of action. Possible values:
   - HTTP link
   - DB SQL Command
@@ -238,7 +238,7 @@ After activating an action, a modal will be displayed with the text string retur
   - If ActionType is DataTable Javascript Function, this expression will be used as the Javascript function body ([[https://datatables.net/extensions/buttons/custom][more info]])
 | =CSSBtn= |String|CSS class name for the button element. Default: "btn btn-primary".|
 
-* crude.DataViewActionParameter
+* portal.DataViewActionParameter
 
 Action parameters can be configured for all action types (HTTP Link, DB SQL Command, DB SQL Procedure, JavaScript function).
 A modal dialog will be displayed for setting parameter values before execution, and/or use pre-configured "default" values.
@@ -248,7 +248,7 @@ Parameters for http links would be appended to the URL querystring. DB Commands 
 |Column Name|Data Type|Description|
 |---+---+----|
 | =ActionParameterID= |Auto Increment|Primary Key|
-| =ActionID= |Foreign Key|References [[#crudeDataViewAction][crude.DataViewAction]]|
+| =ActionID= |Foreign Key|References [[#portalDataViewAction][portal.DataViewAction]]|
 | =ParamName= |String(255)|System name of the parameter.|
 | =Label= |String(100)|The parameter label visible to users|
 | =Glyph= |String(100)|CSS class name to be used as a glyph icon (optional). Example: "fas fa-credit-card".|
@@ -283,7 +283,7 @@ Parameters for http links would be appended to the URL querystring. DB Commands 
   - Read Only
   - Hidden
 | =CSSLabel= |String|CSS class name for this parameter's label. Default: "" (base styling of label element)|
-| =LOVViewId= |Foreign key|References [[#crudedataview][crude.DataView]]. To be used for displaying values for list of values field types (lookup and multi value)|
+| =LOVViewId= |Foreign key|References [[#portaldataview][portal.DataView]]. To be used for displaying values for list of values field types (lookup and multi value)|
 | =LOVType= |Enum|The display type of the list of values. Possible options:
     - Default (based on dataview default list of values type)
     - Dropdown combo box
@@ -294,7 +294,7 @@ Parameters for http links would be appended to the URL querystring. DB Commands 
     - Switches
 | =LOVIsMultiple= |Boolean|Determines whether single value or multi value|
 
-* crude.DataViewChart
+* portal.DataViewChart
 
 Configures the set of charts that would be available for a data view.
 
@@ -302,7 +302,7 @@ Defines the type of chart (line, area, pie, bubble, bars, etc.) and the various 
 
 TBA
 
-* crude.User
+* portal.User
 
 Used for authentication, registration and profiles.
 Equivalent of evolutility's =EVOL_User=. Also comparable to aspnet_Users.
@@ -325,7 +325,7 @@ Passwords are saved as one-way hash values, with a salt randomly generated per e
 I'm not sure yet what's the best way to go about the extendable user's profile fields. Whether to save them in a single document column (JSON or XML), or as regular relational table columns.
 Also, there may be more columns TBA.
 
-* crude.Role
+* portal.Role
 
 Various roles such as user, moderator, admin, and any other custom role.
 
@@ -339,7 +339,7 @@ Comparable to aspnet_Roles.
 | =Description= |String|Description for the role|
 | =Enabled= |Boolean|Sets whether this role is enabled or not. Can be used for toggling access of entire groups of users, based on their role.|
 
-* crude.PermissionSegment
+* portal.PermissionSegment
 
 A logical group of site objects and sections (i.e. data views, navigation menus, etc.) to be used for setting permissions.
 
@@ -350,25 +350,25 @@ A logical group of site objects and sections (i.e. data views, navigation menus,
 | =Description= |String|Description for the segment|
 | =Enabled= |Boolean|Sets whether this segment is enabled or not. Can be used for shutting off entire sections of the portal.|
 
-* crude.UserRoles
+* portal.UserRoles
 
 Mapping between users and roles. A user must be mapped to at least one role in order to have any sort of permissions.
 
 |Column Name|Data Type|Description|
 |---+---+----|
 | =UserRoleID= |Auto Increment|Primary Key|
-| =UserID= |Foreign Key|References [[#crudeUser][crude.User]]|
-| =RoleID= |Foreign Key|References [[#crudeRole][crude.Role]]|
+| =UserID= |Foreign Key|References [[#portalUser][portal.User]]|
+| =RoleID= |Foreign Key|References [[#portalRole][portal.Role]]|
 
-* crude.RolePermissions
+* portal.RolePermissions
 
 Determines the permissions configured per each role, for each permission segment.
 
 |Column Name|Data Type|Description|
 |---+---+----|
 | =PermissionID= |Auto increment|Primary key|
-| =RoleID= |Foreign key|References [[#crudeRole][crude.Role]]|
-| =SegmentID= |Foreign key|References [[#crudePermissionSegment][crude.PermissionSegment]]|
+| =RoleID= |Foreign key|References [[#portalRole][portal.Role]]|
+| =SegmentID= |Foreign key|References [[#portalPermissionSegment][portal.PermissionSegment]]|
 | =PublicGrantSet= |Int|A bitwise multi value used for toggling for which operations the role is granted permission *on all records* . Possible values:
   - View
   - Create
@@ -407,7 +407,7 @@ Determines the permissions configured per each role, for each permission segment
   - Charts
   - More (TBD)
 
-* crude.AuthProvider
+* portal.AuthProvider
 
 A table holding settings of various SSO authentication service providers (i.e. OAuth and OAuth2), such as: Facebook, Google, Twitter, Microsoft, LinkedIn, Yammer, etc.
 
@@ -432,7 +432,7 @@ A table holding settings of various SSO authentication service providers (i.e. O
 
 I'm not actually experienced with OAuth implementation so I don't know what other fields may be needed here.
 
-* crude.CustomPage
+* portal.CustomPage
 
 Custom pages are rich text format pages used as non data bound web pages.
 
@@ -441,7 +441,7 @@ Theoretically, this entity may not be needed, if one was to create a data view w
 |Column Name|Data Type|Description|
 |---+---+----|
 | =PageId= |Auto Increment|Primary Key|
-| =PermissionSegmentID= |Foreign Key|References [[#crudePermissionSegment][crude.PermissionSegment]]|
+| =PermissionSegmentID= |Foreign Key|References [[#portalPermissionSegment][portal.PermissionSegment]]|
 | =Slug= |String|Unique string name to be used for routing. Must be unique across all pages as well as across all dataview controller names.|
 | =Title= |String|Main heading to display at top of page|
 | =Glyph= |String(100)|CSS class name to be used as a glyph icon (optional). Example: "fas fa-question-circle".|
@@ -452,21 +452,21 @@ Theoretically, this entity may not be needed, if one was to create a data view w
 | =SEOTags= |String|SEO meta tags|
 | =SEOAuthor= |String|SEO meta author|
 
-* crude.Navigation
+* portal.Navigation
 
 Recursive navigation menu items for the side navbar.
 
 |Column Name|Data Type|Description|
 |---+---+----|
 | =NavID= |Auto Increment|Primary Key|
-| =ParentNavId= |Foreign Key|References *crude.NavMenuItem* (recursive)|
+| =ParentNavId= |Foreign Key|References *portal.NavMenuItem* (recursive)|
 | =Label= |String(100)|Item text to be displayed to users|
 | =NavOrder= |Int|Number determining the sorting order of the menu items|
 | =Glyph= |String|CSS class name used as a glyph icon for this menu item. Example: "fa fa-folder"|
 | =Tooltip= |String(100)|Text to be shown as tooltip when hovering over this menu item|
 | =NavUri= |String(1000)|A specific URL to be opened by clicking this menu item. If points to a local page in the portal, that would be automatically detected and the menu item would be highlighted when its corresponding page is opened.|
-| =ViewID= |Foreign Key|References [[#crudeDataView][crude.DataView]]. If set, will open the specific data view.|
-| =PageID= |Foreign Key|References [[#crudeCustomPage][crude.CustomPage]]. If set, will open the specific custom page.|
+| =ViewID= |Foreign Key|References [[#portalDataView][portal.DataView]]. If set, will open the specific data view.|
+| =PageID= |Foreign Key|References [[#portalCustomPage][portal.CustomPage]]. If set, will open the specific custom page.|
 | =OpenUriInIFRAME= |Boolean|Determines whether to open this menu item's target inside an IFRAME element.|
 
 The NavUri, ViewID and PageID fields are all optional, and are mutually exclusive.
@@ -476,7 +476,7 @@ If more than one is set anyway, the one chosen will be based on the following pr
 In either case, if this menu item is also the parent of another menu item, no link will be created for this item.
 Instead, it will serve exclusively as a parent tree node (if in side bar) or a dropdown menu (if in top bar), clicking which would show or hide its sub-nodes.
 
-* crude.FilterOperator
+* portal.FilterOperator
 
 Based on the [[/EitanBlumin/DynamicFilters][Dynamic Filters]] solution, to be used for advanced search.
 
@@ -503,7 +503,7 @@ The template for "in" is:
 | =MultiValue= |Boolean|Sets whether parameters affected by this operator should be treated as multi-valued (i.e. table variable with a single =value= column).|
 | =DBTemplate= |String|Defines the database expression template for this operator. {Column} and {Parameter} can be used as palceholders within the template. For example, the template for "starts with" is: "{Column} LIKE {Parameter} + '%'" and the template for "in" (which is a multi-value operator), is: "{Column} IN (SELECT [value] FROM {Parameter})".|
 
-* crude.FieldType
+* portal.FieldType
 
 Shared lookup table between field types and parameter types.
 
