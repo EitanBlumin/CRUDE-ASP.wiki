@@ -6,7 +6,7 @@ This is an outline of what I have planned:
 
 Fully functional and customizable data-tables (sort, search, pagination), including bootstrap modals for editing/adding/deleting.
 
-Uses jQuery for asynchronous loading of data.
+Uses jQuery for asynchronous loading of data and dynamic construction of form elements.
 
 Uses Classic ASP for dynamic fields presentation and layout.
 
@@ -21,7 +21,7 @@ Uses [toastr notifications](https://codeseven.github.io/toastr/) for confirmatio
 - [X] Print Table button
 - [X] Export to CSV button
 - [ ] Send by Email button
-- [ ] Import from CSV button.
+- [ ] Import from CSV button
 - [ ] Create database table based on DataView configuration (frontend-to-backend in addition to backend-to-frontend)
 
 ## 2. Configurable Recursive Navigation
@@ -45,12 +45,14 @@ A navigation link can be "activated" by more than one dataview (in case there ar
 Each dataview can have, in addition to its data displayed, also a set of customizable "action buttons".
 
 Each such an action button can be either one of the following:
-  - Regular HTTP link
-  - Client side custom function in AngularJS (ng-click event/function)
-  - Custom database T-SQL command
-  - Parameterized database T-SQL command (will use a modal dialog to set parameter values before execution, and/or use pre-configured "default" values)
+  - [x] Regular HTTP link
+  - [x] Client side custom function in jQuery
+  - [ ] Database Custom T-SQL command
+  - [ ] Database Stored Procedure execution
 
-Action buttons could be placed either at the top of the page, and even be formatted as a hierarchical menu, or as contextual buttons per each row in the datatable (right next to the Edit/Clone/Delete buttons).
+All commands will optionally use a modal dialog to set parameter values before execution, and/or use pre-configured "default" values.
+
+Action buttons could be placed either at the top of the page, or as contextual buttons per each row in the datatable (right next to the Edit/Clone/Delete buttons).
 
 ## 4. Data Charts
 - [ ] Not Yet Implemented
@@ -80,8 +82,13 @@ These settings should be database-independent. Perhaps in an editable json file 
 ## 6. Dynamic Security
 - [ ] Not Yet Implemented
 
-Obviously not any visitor should have the ability to change your dataviews, so some sort of security framework would need to be implemented. Logging in, registration, usernames, passwords, profiles, browser cookies, the whole shebang. Initially, we'll only need to determine whether the visitor is an "admin" or a "moderator" or a "visitor", which would determine whether they can configure and create dataviews, or just edit their configured content, or just view the data, respectively. After that, it would probably be a good idea to implement custom "roles" where you can set which roles can access which dataviews, and which operations they can perform on them.
-Ideally, it would be best to also be able to use SSO services such as Office 365, Google, Facebook, Twitter, etc. But that would be much harder to implement due to the SSL and OAuth requirements. But it could also be a great learning experience.
+Obviously not any visitor should have the ability to change your dataviews, so some sort of security framework would need to be implemented. Logging in, registration, usernames, passwords, profiles, browser cookies, the whole shebang. 
+
+Initially, we'll only need to determine whether the visitor is an "admin" or a "moderator" or a "visitor", which would determine whether they can configure and create dataviews, or just edit their configured content, or just view the data, respectively.
+
+After that, it would probably be a good idea to implement custom "roles" where you can set which roles can access which dataviews, and which operations they can perform on them.
+
+Ideally, it would be best to also be able to use SSO services such as Office 365, Google, Facebook, Twitter, etc. That would be much harder to implement (because I have no real experience with this sort of thing and it's difficult to implement in classic ASP), but it could also be a great learning experience.
 
 ## 7. Scheduled Subscriptions
 - [ ] Not Yet Implemented
