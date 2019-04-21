@@ -4,15 +4,15 @@ A Data View (or "dataview") is a web page that displays data from a database, ge
 
 ## Data View Key Features
 
-* Feature-rich datatables: using datatables-net, angular-datatables, bootstrap.
+* Feature-rich datatables: using datatables-net, bootstrap.
   * Responsive table
   * Sortable columns
   * Quick search
   * Pagination
   * Fully customizable
 * Editing, Adding, Cloning and Deleting rows is implemented using Bootstrap Modal dialogs.
-* Data in the table is loaded asynchronously using AngularJS.
-* Data in the table can use AngularJS placeholders to dynamically inject values from other columns.
+* Data in the table is loaded asynchronously using jQuery.
+* Data in the table can use placeholders to dynamically inject values from other columns.
 * Notification messages are implemented using toastr notifications (an adorable pop-over)
 
 ![Data View Example](https://raw.githubusercontent.com/EitanBlumin/CRUDE-ASP/master/docs/images/dataview_basic_toastr.png)
@@ -86,7 +86,7 @@ For each such field, you can set the following properties:
 * **Max Length** - relevant to specific field types such as Text, Password, E-Mail and Phone.
 * **Width** - relevant to most field types.
 * **Height** - relevant to specific field types such as Text Area, Dropdown Box, Multi-Selection Box and Image Source.
-* **Link URI** - when displayed in a datatable, the field could optionally serve as a hyperlink. Optionally, the hyperlink could also use AngularJS placeholders that inject values from other fields (for example: "somelink.asp?ID={{ row['SomeIDColumn'] }}").
+* **Link URI** - when displayed in a datatable, the field could optionally serve as a hyperlink. Optionally, the hyperlink could also use placeholders that inject values from other fields (for example: "somelink.asp?ID={{ row['SomeIDColumn'] }}").
 * **Link Style** - either a regular hyperlink, or a bootstrap-styled button.
 * **Properties** - You can enable or disable the following flags for a dataview field:
   * Show in Form
