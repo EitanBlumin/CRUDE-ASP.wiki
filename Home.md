@@ -6,6 +6,8 @@ Welcome to the CRUDE-ASP wiki!
 * [Database ERD](https://github.com/EitanBlumin/CRUDE-ASP/wiki/Database-ERD)
 * [DataView Display Workflow](https://github.com/EitanBlumin/CRUDE-ASP/wiki/DataView-Display-Workflow)
 
+# CRUDE-ASP
+
 ![logo](https://github.com/EitanBlumin/CRUDE-ASP/raw/master/docs/favicon.png "CRUDE ASP Logo")
 
 CRUDE:
@@ -19,15 +21,19 @@ CRUDE:
 This project aims to implement an easy-to-use platform to create CRUD Application websites using the most-available free technologies (classic ASP, bootstrap, fontawesome, jquery, etc.), plus "Execute" functionality to expand database capabilities.
 Using this project you can easily create "Data Views" which would serve as CRUD interfaces where you can manipulate data from a SQL Server database, and to also execute custom database commands (such as stored procedures).
 
-No coding knowledge required! All configuration and management of the CRUD elements are completely online with a GUI.
+No coding knowledge required! All configuration and management of the CRUD elements are completely online with a GUI. This means CRUDE-ASP is essentially a "low-code development platform".
 
 The project should be optimal for rapid application development of simple LOB (line-of-business) applications.
-The main advantage of CRUDE over other similar RAD frameworks, is that there's absolutely NO programming knowledge required.
+There's absolutely NO programming knowledge required.
 It could of course come in handy for the more advanced scenarios, but in the most part, you should be able to implement most common application features using the easy-to-understand UI of CRUDE, without writing a single word of code.
 
-![Data View Example](https://github.com/EitanBlumin/CRUDE-ASP/raw/master/docs/images/dataview_basic_toastr.png "Featuring angular datatables and toastr notifications")
+![Data View Example](https://github.com/EitanBlumin/CRUDE-ASP/raw/master/docs/images/crude_screenshot_nav.png "Featuring datatables with ajax, detail rows, row re-ordering, custom actions, column filters, and more")
 
-![Data View Editing Example](https://github.com/EitanBlumin/CRUDE-ASP/raw/master/docs/images/dataview_editing.png "Bootstrap Modals are supported")
+![Data View Editing Example](https://github.com/EitanBlumin/CRUDE-ASP/raw/master/docs/images/crude_screenshot_nav_edit.png "Editing an item in a Bootstrap Modal")
+
+![Browse Module Example](https://github.com/EitanBlumin/CRUDE-ASP/raw/master/docs/images/crude_screenshot_nav_browse.png "You can also view data in Browse Mode")
+
+![Editing in Browse Module Example](https://github.com/EitanBlumin/CRUDE-ASP/raw/master/docs/images/crude_screenshot_nav_browse_delete.png "You can also edit and delete data in Browse Mode")
 
 ## Getting Started
 
@@ -36,7 +42,7 @@ These instructions will get you up and running on your local machine.
 ### Prerequisites
 
 - Classic ASP
-- Microsoft SQL Server database (Express, Mobile, LocalDB and Azure editions are also supported)
+- Microsoft SQL Server 2016 database (Express, Mobile, LocalDB and Azure editions are also supported)
 
 To install **Classic ASP** on your machine, the following features will need to be installed using "Turn Windows features on or off":
 - Internet Information Services
@@ -54,11 +60,6 @@ To install **Classic ASP** on your machine, the following features will need to 
 
 You will need a **Microsoft SQL Server** database to be installed.
 If you don't have a license already, [you can download the Developer edition *for free* here](https://www.microsoft.com/en-us/sql-server/sql-server-downloads).
-
-For development:
-
-- Microsoft Visual Studio 2015 or newer
-- SSDT (SQL Server Data Tools)
 
 ### Installing
 
@@ -112,5 +113,5 @@ This project is licensed under the Mozilla Public License 2.0 - see the [LICENSE
 
 ## Future Plans
 
-A new project is in the works, to utilize modern web technologies such as .NET Core, Angular 7 and Bootstrap 4.
+A new project is in the works, to utilize modern web technologies such as .NET Core and a modern JavaScript framework.
 You can find it here: [CRUDE-NET](https://github.com/EitanBlumin/CRUDE-NET)
